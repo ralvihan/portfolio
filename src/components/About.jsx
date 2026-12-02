@@ -2,9 +2,9 @@ import { education } from "../data/education";
 
 export default function About() {
   return (
-    <section id="about" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
+    <section id="about" data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
       <h2 className="font-[var(--font-mono)] text-xs sm:text-sm text-[var(--color-muted)] mb-6 sm:mb-8">
-        05 / about
+        06 / about
       </h2>
       <p className="text-xl sm:text-2xl md:text-3xl font-[var(--font-display)] font-medium leading-snug max-w-3xl">
         Informatics Engineering student and Full-Stack Web Developer — focused on building reliable web systems, from designing backend architecture and database management to delivering responsive user interfaces.

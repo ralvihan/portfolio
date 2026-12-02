@@ -1,23 +1,27 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import { experience } from "../data/experience";
 import Navbar from "../components/Navbar";
 import ImageSlider from "../components/ImageSlider";
 import { formatDateRange } from "../utils/formatDate";
 import Footer from "../components/Footer";
+import ImageFrame from "../components/ImageFrame";
+import Breadcrumb from "../components/Breadcrumb";
 
 export default function ExperienceDetail() {
   const { slug } = useParams();
   const item = experience.find((e) => e.slug === slug);
 
-  if (!item) return <Navigate to="/" replace />;
+  if (!item) return <Navigate to="/all-experience" replace />;
 
   return (
     <>
       <Navbar />
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16">
-        <Link to="/experience" className="font-[var(--font-mono)] text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-          ← back
-        </Link>
+      <section data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16">
+        <Breadcrumb
+          to="/all-experience"
+          backLabel="all experience"
+          currentLabel={item.title}
+        />
 
         <p className="font-[var(--font-mono)] text-sm text-[var(--color-accent)] mt-8 mb-2">
           experience_detail
@@ -26,12 +30,19 @@ export default function ExperienceDetail() {
           {item.title}
         </h1>
         <p className="font-[var(--font-mono)] text-sm text-[var(--color-muted)] mt-2">
-          {item.role} · {formatDateRange(item.startDate, item.endDate)}
+          {item.role} · {item.dateLabel || formatDateRange(item.startDate, item.endDate)}
         </p>
 
         <span className="inline-block mt-4 font-[var(--font-mono)] text-xs border border-[var(--color-line)] rounded-full px-3 py-1 text-[var(--color-muted)]">
           {item.category}
         </span>
+
+        <ImageFrame
+          src={item.image || item.certificate}
+          alt={`Gambar ${item.title}`}
+          label="Gambar pengalaman"
+          className="mt-8 max-w-sm"
+        />
 
         {item.images && item.images.length > 0 && (
           <ImageSlider images={item.images} alt={item.title} />

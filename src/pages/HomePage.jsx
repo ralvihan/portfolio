@@ -6,25 +6,25 @@ import Hero from "../components/Hero";
 import TechStack from "../components/TechStack";
 import Projects from "../components/Projects";
 import Experience from "../components/Experience";
+import Certificates from "../components/Certificates";
 import About from "../components/About";
-import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
 const sectionMap = {
   "/techstack": "techstack",
   "/projects": "projects",
   "/experience": "experience",
+  "/certificates": "certificates",
   "/about": "about",
-  "/contact": "contact",
 };
 
 const idToPath = {
-  home: "/portfolio",
+  home: "/portfolio/",
   techstack: "/portfolio/techstack",
   projects: "/portfolio/projects",
   experience: "/portfolio/experience",
+  certificates: "/portfolio/certificates",
   about: "/portfolio/about",
-  contact: "/portfolio/contact",
 };
 
 export default function HomePage() {
@@ -55,7 +55,7 @@ export default function HomePage() {
   }, [location.pathname]);
 
   useEffect(() => {
-    const ids = ["home", "techstack", "projects", "experience", "about", "contact"];
+    const ids = ["home", "techstack", "projects", "experience", "certificates", "about"];
     const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
 
     const observer = new IntersectionObserver(
@@ -84,8 +84,8 @@ export default function HomePage() {
       <TechStack />
       <Projects />
       <Experience />
+      <Certificates />
       <About />
-      <Contact />
       <Footer />
     </>
   );

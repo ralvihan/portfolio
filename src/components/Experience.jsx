@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { experience } from "../data/experience";
 import { formatDateRange } from "../utils/formatDate";
+import ImageFrame from "./ImageFrame";
 
 const VISIBLE_COUNT = 3;
 
@@ -25,7 +26,7 @@ export default function Experience() {
   const hasMore = sorted.length > VISIBLE_COUNT;
 
   return (
-    <section id="experience" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
+    <section id="experience" data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
       <h2 className="font-[var(--font-mono)] text-xs sm:text-sm text-[var(--color-muted)] mb-8 sm:mb-12">
         04 / experience
       </h2>
@@ -47,7 +48,7 @@ export default function Experience() {
                   {item.title}
                 </Link>
                 <p className="font-[var(--font-mono)] text-xs text-[var(--color-muted)] mt-1">
-                  {item.role} · {formatDateRange(item.startDate, item.endDate)}
+                  {item.role} · {item.dateLabel || formatDateRange(item.startDate, item.endDate)}
                 </p>
                 <span className="inline-block mt-3 font-[var(--font-mono)] text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-white text-[var(--color-ink)]">
                   {item.category}
@@ -56,15 +57,13 @@ export default function Experience() {
                   {truncate(item.detail)}
                 </p>
               </div>
-              {item.certificate && (
-                <Link to={`/experience/${item.slug}`} className="block shrink-0 w-full sm:w-56">
-                  <img
-                    src={item.certificate}
-                    alt={`Sertifikat ${item.title}`}
-                    className="w-full aspect-video object-cover rounded-lg border border-[var(--color-line)]"
-                  />
-                </Link>
-              )}
+              <Link to={`/experience/${item.slug}`} className="block shrink-0 w-full sm:w-56">
+                <ImageFrame
+                  src={item.image || item.certificate}
+                  alt={item.image ? `Logo ${item.role}` : `Gambar ${item.title}`}
+                  label="Gambar pengalaman"
+                />
+              </Link>
             </div>
           </div>
         ))}

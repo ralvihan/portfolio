@@ -78,4 +78,40 @@ export const projects = [
       `${base}images/projects/portfolio1.webp`,
     ],
   },
+  {
+    index: "06",
+    slug: "photrame",
+    title: "Photrame",
+    period: "November 2026",
+    stack: ["HTML", "CSS", "JavaScript", "Vercel"],
+    detail: [
+      "Photrame adalah aplikasi web berbasis HTML, CSS, dan JavaScript untuk menampilkan dan mengelola pengalaman berbasis foto dalam antarmuka yang ringan dan responsif.",
+      "Dilengkapi aset visual, logo, favicon, serta konfigurasi deployment Vercel agar dapat diakses sebagai website modern.",
+    ],
+    images: [],
+  },
+  {
+    index: "07",
+    slug: "clearlynote",
+    title: "Clearlynote",
+    period: "Oktober 2026",
+    stack: ["HTML", "CSS", "JavaScript", "Firebase"],
+    detail: [
+      "Clearlynote adalah aplikasi pencatat berbasis web yang dibangun menggunakan HTML, CSS, dan JavaScript.",
+      "Proyek ini terintegrasi dengan Firebase untuk mendukung penyimpanan dan sinkronisasi data, serta dilengkapi halaman tambah, edit, detail, dan pengelolaan catatan.",
+    ],
+    images: [],
+  },
+  {
+    index: "08",
+    slug: "kosku",
+    title: "Kosku",
+    period: "November 2026 - Sekarang",
+    stack: ["Golang", "Vue.js", "MySQL"],
+    detail: [
+      "Kosku adalah aplikasi manajemen kos yang dibangun dengan backend Golang dan frontend Vue.js.",
+      "Backend menyediakan API melalui struktur modular dan terhubung ke MySQL menggunakan migration serta seed SQL, sedangkan frontend dipisahkan ke dalam komponen, views, stores, router, dan layanan API.",
+    ],
+    images: [],
+  },
 ];

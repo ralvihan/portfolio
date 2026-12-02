@@ -47,6 +47,61 @@ function MysqlIcon() {
   );
 }
 
+function HtmlIcon() {
+  return (
+    <svg viewBox="0 0 128 128" width="16" height="16" aria-hidden="true">
+      <path fill="#E44D26" d="M9.5 11.5l8.7 97L64 121l45.8-12.5 8.7-97z" />
+      <path fill="#F16529" d="M64 19.5v92.7l37-10.2 7.4-83z" />
+      <path fill="#EBEBEB" d="M64 51.9H45.3l-1.3-14.3H64V23.5H27.5l.3 3.9L31 66.3h33z" />
+      <path fill="#fff" d="M64 87.8l-15.7-4.2-1-11.3H33.1l2 22.3 28.8 8z" />
+      <path fill="#EBEBEB" d="M64 51.9v14.4h17.3l-1.6 18.3L64 87.8v15l28.9-8 .2-2.4L96.4 51z" />
+      <path fill="#fff" d="M64 23.5v14.1h35.3l.3-3.6.7-8.6.3-1.9z" />
+    </svg>
+  );
+}
+
+function CssIcon() {
+  return (
+    <svg viewBox="0 0 128 128" width="16" height="16" aria-hidden="true">
+      <path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z" />
+      <path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354h-45.16v106.49z" />
+      <path fill="#fff" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z" />
+      <path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018v-14.39z" />
+      <path fill="#fff" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z" />
+      <path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z" />
+    </svg>
+  );
+}
+
+function JavaScriptIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <rect width="24" height="24" rx="3" fill="#F7DF1E" />
+      <path fill="#000" d="M22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.166-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067Zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.171 1.324 1.507.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.046Z" />
+    </svg>
+  );
+}
+
+function FirebaseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <path fill="#FFA000" d="M4.1 16.8 6.4 3.5c.1-.7 1-.9 1.4-.3l2.4 4.5z" />
+      <path fill="#F57C00" d="m4.1 16.8 8.3-9.1-2.2-4.2c-.3-.6-1.2-.5-1.4.2z" />
+      <path fill="#FFCA28" d="m4.1 16.8 12.8-13c.5-.5 1.3-.1 1.2.6l-1.8 15.1z" />
+      <path fill="#FFA000" d="m4.1 16.8 12.2 7 0-4.2z" />
+      <path fill="#F57C00" d="m16.3 19.6 1.8-15.2c.1-.7-.8-1.1-1.3-.5L4.1 16.8z" />
+    </svg>
+  );
+}
+
+function VercelIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+      <path fill="#000" d="M12 2 24 22H0z" />
+    </svg>
+  );
+}
+
 function GodotIcon() {
   return (
     <svg viewBox="0 0 128 128" width="16" height="16">
@@ -70,14 +125,42 @@ function CodeIcon() {
   );
 }
 
+function GolangIcon() {
+  return (
+    <img
+      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg"
+      alt=""
+      width="16"
+      height="16"
+      aria-hidden="true"
+    />
+  );
+}
+
+function VueIcon() {
+  return (
+    <svg viewBox="0 0 128 128" width="16" height="16" aria-hidden="true">
+      <path fill="#42b883" d="M78.8 5H128L64 123 0 5h49.2L64 31.7z" />
+      <path fill="#35495e" d="M49.2 5 64 31.7 78.8 5h24.7L64 74.8 24.5 5z" />
+    </svg>
+  );
+}
+
 const TECH_META = {
   laravel: { Icon: LaravelIcon },
   inertia: { Icon: InertiaIcon },
   react: { Icon: ReactIcon },
   tailwind: { Icon: TailwindIcon },
   mysql: { Icon: MysqlIcon },
+  html: { Icon: HtmlIcon },
+  css: { Icon: CssIcon },
+  javascript: { Icon: JavaScriptIcon },
+  firebase: { Icon: FirebaseIcon },
+  vercel: { Icon: VercelIcon },
   gdscript: { Icon: CodeIcon },
   godot: { Icon: GodotIcon },
+  golang: { Icon: GolangIcon },
+  vue: { Icon: VueIcon },
   default: { Icon: null },
 };
 
@@ -88,16 +171,27 @@ function resolveTech(name) {
   if (key.includes("react")) return TECH_META.react;
   if (key.includes("tailwind")) return TECH_META.tailwind;
   if (key.includes("mysql")) return TECH_META.mysql;
+  if (key.includes("javascript") || key === "js") return TECH_META.javascript;
+  if (key.includes("html")) return TECH_META.html;
+  if (key.includes("css")) return TECH_META.css;
+  if (key.includes("firebase")) return TECH_META.firebase;
+  if (key.includes("vercel")) return TECH_META.vercel;
   if (key.includes("gdscript")) return TECH_META.gdscript;
   if (key.includes("godot")) return TECH_META.godot;
+  if (key.includes("golang") || key === "go") return TECH_META.golang;
+  if (key.includes("vue")) return TECH_META.vue;
   return TECH_META.default;
 }
 
-export default function TechBadge({ tech }) {
+export function TechIcon({ tech }) {
   const { Icon } = resolveTech(tech);
+  return Icon ? <Icon /> : null;
+}
+
+export default function TechBadge({ tech }) {
   return (
     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white font-[var(--font-mono)] text-[10px] font-bold text-[var(--color-ink)] uppercase">
-      {Icon && <Icon />}
+      <TechIcon tech={tech} />
       {tech}
     </span>
   );

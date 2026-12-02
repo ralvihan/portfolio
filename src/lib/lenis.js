@@ -6,17 +6,11 @@ export function initLenis() {
   if (lenisInstance) return lenisInstance;
 
   lenisInstance = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    duration: 1,
     smoothWheel: true,
-    syncTouch: true,
+    syncTouch: false,
+    autoRaf: true,
   });
-
-  function raf(time) {
-    lenisInstance?.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
 
   return lenisInstance;
 }

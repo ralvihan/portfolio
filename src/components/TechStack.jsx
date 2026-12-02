@@ -1,3 +1,5 @@
+import { TechIcon } from "./TechBadge";
+
 function IconLaravel() {
   return (
     <svg viewBox="0 0 128 128" width="16" height="16">
@@ -188,13 +190,18 @@ function IconCapCut() {
 const stack = [
   { label: "Laravel", Icon: IconLaravel },
   { label: "PHP", Icon: IconPHP },
+  { label: "Inertia.js" },
   { label: "JavaScript", Icon: IconJS },
   { label: "React.js", Icon: IconReact },
+  { label: "GDScript" },
+  { label: "Golang" },
+  { label: "Vue.js" },
   { label: "Python", Icon: IconPython },
   { label: "Tailwind CSS", Icon: IconTailwind },
   { label: "HTML5", Icon: IconHTML5 },
   { label: "CSS3", Icon: IconCSS3 },
   { label: "MySQL", Icon: IconMysql },
+  { label: "Firebase" },
   { label: "Godot Engine", Icon: IconGodot },
   { label: "VS Code", Icon: IconVSCode },
   { label: "Git", Icon: IconGit },
@@ -212,7 +219,7 @@ function StackBadge({ label, Icon }) {
   return (
     <span className="inline-flex items-center gap-2 px-3.5 py-2.5 border border-[var(--color-line)] bg-white font-[var(--font-mono)] text-xs font-bold text-[var(--color-ink)] uppercase -mt-px -ml-px">
       <span className="w-5 h-5 shrink-0 [&>svg]:w-full [&>svg]:h-full">
-        <Icon />
+        {Icon ? <Icon /> : <TechIcon tech={label} />}
       </span>
       {label}
     </span>
@@ -221,7 +228,7 @@ function StackBadge({ label, Icon }) {
 
 export default function TechStack() {
   return (
-    <section id="techstack" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
+    <section id="techstack" data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
       <h2 className="font-[var(--font-mono)] text-xs sm:text-sm text-[var(--color-muted)] mb-8 sm:mb-12">
         02 / tech_stack
       </h2>

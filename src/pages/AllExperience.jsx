@@ -4,6 +4,8 @@ import { experience } from "../data/experience";
 import { formatDateRange } from "../utils/formatDate";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ImageFrame from "../components/ImageFrame";
+import Breadcrumb from "../components/Breadcrumb";
 
 const VISIBLE_COUNT = 5;
 
@@ -40,10 +42,12 @@ export default function AllExperience() {
   return (
     <>
       <Navbar />
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16">
-        <Link to="/" className="font-[var(--font-mono)] text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-          ← back
-        </Link>
+      <section data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16">
+        <Breadcrumb
+          to="/experience"
+          backLabel="experience"
+          currentLabel="all experience"
+        />
         <h1 className="font-[var(--font-display)] text-3xl sm:text-4xl font-semibold tracking-tight mt-8 mb-8 sm:mb-12">
           All Experience
         </h1>
@@ -82,7 +86,7 @@ export default function AllExperience() {
                     {item.title}
                   </Link>
                   <p className="font-[var(--font-mono)] text-xs text-[var(--color-muted)] mt-1">
-                    {item.role} · {formatDateRange(item.startDate, item.endDate)}
+                    {item.role} · {item.dateLabel || formatDateRange(item.startDate, item.endDate)}
                   </p>
                   <span className="inline-block mt-3 font-[var(--font-mono)] text-[10px] font-bold uppercase px-2.5 py-1 rounded bg-white text-[var(--color-ink)]">
                     {item.category}
@@ -91,15 +95,13 @@ export default function AllExperience() {
                     {truncate(item.detail)}
                   </p>
                 </div>
-                {item.certificate && (
-                  <Link to={`/experience/${item.slug}`} className="block shrink-0 w-full sm:w-56">
-                    <img
-                      src={item.certificate}
-                      alt={`Sertifikat ${item.title}`}
-                      className="w-full aspect-video object-cover rounded-lg border border-[var(--color-line)]"
-                    />
-                  </Link>
-                )}
+                <Link to={`/experience/${item.slug}`} className="block shrink-0 w-full sm:w-56">
+                  <ImageFrame
+                    src={item.image || item.certificate}
+                    alt={item.image ? `Logo ${item.role}` : `Gambar ${item.title}`}
+                    label="Gambar pengalaman"
+                  />
+                </Link>
               </div>
             </div>
           ))}

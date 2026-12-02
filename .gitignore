@@ -11,6 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
+semua_file.txt
 
 # Editor directories and files
 .vscode/*

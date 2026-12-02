@@ -9,7 +9,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-[var(--color-ink)] overflow-hidden">
+    <footer data-reveal className="relative bg-[var(--color-ink)] overflow-hidden">
       <button
         onClick={handleBackToTop}
         className="group relative block w-full min-h-[90px] sm:min-h-[120px] cursor-pointer"
@@ -32,7 +32,7 @@ export default function Footer() {
         </span>
       </button>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pb-10 sm:pb-14">
         <div className="pt-2 sm:pt-6 font-[var(--font-mono)] text-xs sm:text-sm text-white/60">
           <div className="flex items-center justify-between border-t border-white/10 pt-6">
             <span className="text-white font-semibold">Raihan Alvian Nuryansyah</span>

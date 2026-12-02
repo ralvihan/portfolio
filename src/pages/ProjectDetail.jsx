@@ -1,9 +1,10 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import { projects } from "../data/projects";
 import Navbar from "../components/Navbar";
 import TechBadge from "../components/TechBadge";
 import ImageSlider from "../components/ImageSlider";
 import Footer from "../components/Footer";
+import Breadcrumb from "../components/Breadcrumb";
 
 const HIGHLIGHT_WORDS = ["Silent Screen", "Godot 4.7", "pelecehan seksual", "GDScript", "horor", "horor psikologis", "psikologis", "kampus", "game"];
 
@@ -34,15 +35,17 @@ export default function ProjectDetail() {
   const { slug } = useParams();
   const project = projects.find((p) => p.slug === slug);
 
-  if (!project) return <Navigate to="/" replace />;
+  if (!project) return <Navigate to="/all-projects" replace />;
 
   return (
     <>
       <Navbar />
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16">
-        <Link to="/" className="font-[var(--font-mono)] text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-          ← back
-        </Link>
+      <section data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16">
+        <Breadcrumb
+          to="/all-projects"
+          backLabel="all projects"
+          currentLabel={project.title}
+        />
         <p className="font-[var(--font-mono)] text-sm text-[var(--color-accent)] mt-8 mb-2">
           {project.index} / project_detail
         </p>

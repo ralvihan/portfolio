@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 export default function NotFound() {
   return (
     <>
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16 min-h-screen flex flex-col items-center justify-center text-center">
+      <section data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16 min-h-screen flex flex-col items-center justify-center text-center">
         <p className="font-[var(--font-mono)] text-sm text-[var(--color-accent)] mb-4">
           404 / not_found
         </p>

@@ -5,6 +5,8 @@ import { sortProjects } from "../utils/sortProjects";
 import Navbar from "../components/Navbar";
 import TechBadge from "../components/TechBadge";
 import Footer from "../components/Footer";
+import heroImage from "../assets/hero.png";
+import Breadcrumb from "../components/Breadcrumb";
 
 const VISIBLE_COUNT = 5;
 
@@ -24,10 +26,12 @@ export default function AllProjects() {
   return (
     <>
       <Navbar />
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16">
-        <Link to="/" className="font-[var(--font-mono)] text-sm text-[var(--color-muted)] hover:text-[var(--color-ink)]">
-          ← back
-        </Link>
+      <section data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 pt-24 pb-16">
+        <Breadcrumb
+          to="/projects"
+          backLabel="projects"
+          currentLabel="all projects"
+        />
         <h1 className="font-[var(--font-display)] text-3xl sm:text-4xl font-semibold tracking-tight mt-8 mb-8 sm:mb-12">
           All Projects
         </h1>
@@ -64,7 +68,7 @@ export default function AllProjects() {
                 </div>
                 <Link to={`/projects/${project.slug}`} className="block shrink-0 w-full sm:w-56">
                   <img
-                    src={project.images[0]}
+                    src={project.images[0] || heroImage}
                     alt={project.title}
                     className="w-full aspect-video object-cover rounded-lg border border-[var(--color-line)]"
                   />

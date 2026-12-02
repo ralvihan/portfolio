@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 @theme {
   --color-bg: #F5F6F3;
@@ -8,20 +7,112 @@
   --color-accent: #245C4D;
   --color-accent-soft: #DCE6E1;
   --color-line: #DDE0DA;
-  --font-display: 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'Inter', sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --font-mono: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
 }
 
-body {
-  html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
   background-color: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-body);
+}
+
+@keyframes hero-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-enter-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes portfolio-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-enter {
+  animation: hero-enter-up 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-left {
+  animation: hero-enter-left 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-right {
+  animation: hero-enter-right 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-notch {
+  animation: portfolio-rise-in 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay-1 {
+  animation-delay: 120ms;
+}
+
+.hero-enter-delay-2 {
+  animation-delay: 200ms;
+}
+
+.hero-enter-delay-3 {
+  animation-delay: 300ms;
+}
+
+[data-reveal].is-revealed {
+  animation: portfolio-rise-in 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-left,
+  .hero-enter-right,
+  .hero-enter-notch,
+  [data-reveal].is-revealed {
+    animation: none;
+  }
 }

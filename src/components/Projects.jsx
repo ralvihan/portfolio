@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 import { sortProjects } from "../utils/sortProjects";
 import TechBadge from "./TechBadge";
+import heroImage from "../assets/hero.png";
 
 const VISIBLE_COUNT = 3;
 
@@ -17,7 +18,7 @@ export default function Projects() {
   const hasMore = sortedProjects.length > VISIBLE_COUNT;
 
   return (
-    <section id="projects" className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
+    <section id="projects" data-reveal className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-[var(--color-line)]">
       <h2 className="font-[var(--font-mono)] text-xs sm:text-sm text-[var(--color-muted)] mb-8 sm:mb-12">
         03 / selected_projects
       </h2>
@@ -54,7 +55,7 @@ export default function Projects() {
               </div>
               <Link to={`/projects/${project.slug}`} className="block shrink-0 w-full sm:w-56">
                 <img
-                  src={project.images[0]}
+                  src={project.images[0] || heroImage}
                   alt={project.title}
                   className="w-full aspect-video object-cover rounded-lg border border-[var(--color-line)]"
                 />
